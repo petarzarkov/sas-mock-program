@@ -1,0 +1,42 @@
+[package]
+name = "sas-mock-program"
+version = "0.1.0"
+description = "SAS (Slot Accounting System) Mock Test Program"
+authors = []
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri         = { version = "2", features = [] }
+tauri-plugin-shell = { version = "2" }
+
+serde         = { version = "1", features = ["derive"] }
+serde_json    = { version = "1" }
+
+tokio         = { version = "1", features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }
+
+crc           = { version = "3" }
+rand          = { version = "0.9" }
+
+log           = { version = "0.4" }
+env_logger    = { version = "0.11" }
+
+serialport    = { version = "4" }
+
+[features]
+default        = ["mock"]
+mock           = []
+
+[profile.dev]
+incremental = true
+
+[profile.release]
+codegen-units = 1
+lto           = true
+opt-level     = "s"
+panic         = "abort"
+strip         = true
