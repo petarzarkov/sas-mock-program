@@ -145,23 +145,24 @@ export function ControlPanel({ egmState, onStateChange }: ControlPanelProps) {
       <Fieldset.Root>
         <Fieldset.Legend fontSize="sm" color="gray.400">SAS Address (0–127)</Fieldset.Legend>
         <Flex gap={2}>
-          <Box
-            as="input"
+          <input
             type="number"
             min={0}
             max={127}
             value={addressInput}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAddressInput(e.target.value)}
+            onChange={(e) => setAddressInput(e.target.value)}
             disabled={egmState.isPolling}
-            bg="gray.800"
-            color="white"
-            border="1px solid"
-            borderColor="gray.600"
-            borderRadius="md"
-            px={3}
-            py={1}
-            flex="1"
-            fontSize="sm"
+            style={{
+              background: "transparent",
+              color: "white",
+              border: "1px solid #4a5568",
+              borderRadius: "6px",
+              padding: "4px 12px",
+              flex: 1,
+              fontSize: "0.875rem",
+              outline: "none",
+              minWidth: 0,
+            }}
           />
           <Button size="sm" onClick={handleAddressChange} disabled={egmState.isPolling}>
             Set
@@ -174,7 +175,7 @@ export function ControlPanel({ egmState, onStateChange }: ControlPanelProps) {
         <Fieldset.Legend fontSize="sm" color="gray.400">Worker Mode</Fieldset.Legend>
         <RadioGroup.Root
           value={egmState.mode}
-          onValueChange={({ value }) => handleModeChange(value)}
+          onValueChange={({ value }) => value && handleModeChange(value)}
           disabled={egmState.isPolling}
         >
           <Stack direction="column" gap={1}>
